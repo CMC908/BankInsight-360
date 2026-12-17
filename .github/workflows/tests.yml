@@ -1,6 +1,5 @@
 # Runs the test suite on Ubuntu (with a PostgreSQL service for the database tests) and on Windows
 # (database tests are skipped there). Uses only synthetic test fixtures; no data is downloaded.
-# Note: this workflow is included for teams that host the project on GitHub; it has not been run.
 name: tests
 on: [push, pull_request]
 

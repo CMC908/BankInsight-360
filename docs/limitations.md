@@ -54,7 +54,7 @@ decisions.
     exchange-rate shocks) are not anticipated by these models.
 
 ## Software
-17. The Docker files and the GitHub Actions workflow were written but **not run** (Docker was not installed on the
-    build machine; the project was not pushed to any remote). Windows scripts were written for Windows 10/11 but
+17. The Docker files were written but **not run** (Docker was not installed on the build machine). The GitHub
+    Actions workflow runs on github.com/CMC908/BankInsight-360; see the Actions tab for its results. Windows scripts were written for Windows 10/11 but
     tested only for syntax on macOS.
 18. The BoZ website "API" is undocumented and may change without notice.
