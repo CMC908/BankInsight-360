@@ -1,0 +1,125 @@
+# Data sources used by BankInsight 360.
+# Every source was accessed and checked on 2026-12-17 (see docs/data_availability_report.md).
+# access: how the loader reaches the source. licence: terms under which the data are reused.
+
+sources:
+  imf_fas:
+    name: IMF Financial Access Survey (FAS)
+    publisher: International Monetary Fund, Statistics Department
+    url: https://api.imf.org/external/sdmx/2.1/data/IMF.STA,FAS/ZMB
+    landing_page: https://data.imf.org/en/datasets/IMF.STA:FAS
+    access: IMF SDMX 2.1 REST API (XML)
+    dataflow: FAS
+    frequency: annual
+    licence: IMF terms of use (free reuse with attribution, https://www.imf.org/en/About/copyright-and-terms)
+    methodology: Annual supply-side survey of financial service providers, reported by the Bank of Zambia to the IMF.
+    reliability: Official; values are reported by the Bank of Zambia.
+
+  imf_fsi:
+    name: IMF Financial Soundness Indicators - balance sheet, income statement and memorandum series (FSIBSIS)
+    publisher: International Monetary Fund, Statistics Department
+    url: https://api.imf.org/external/sdmx/2.1/data/IMF.STA,FSIBSIS/ZMB
+    landing_page: https://data.imf.org/en/datasets/IMF.STA:FSIBSIS
+    access: IMF SDMX 2.1 REST API (XML)
+    dataflow: FSIBSIS
+    frequency: quarterly
+    licence: IMF terms of use (free reuse with attribution)
+    methodology: >-
+      Aggregate supervisory data for deposit takers compiled by the Bank of Zambia under the IMF
+      FSI Compilation Guide. Ratios in this project are computed from these components with the
+      Guide's formulas (docs/methodology.md).
+    reliability: Official supervisory aggregates.
+
+  imf_mfs_odc:
+    name: IMF Monetary and Financial Statistics - Other Depository Corporations (MFS_ODC)
+    publisher: International Monetary Fund, Statistics Department
+    url: https://api.imf.org/external/sdmx/2.1/data/IMF.STA,MFS_ODC/ZMB
+    landing_page: https://data.imf.org/en/datasets/IMF.STA:MFS_ODC
+    access: IMF SDMX 2.1 REST API (XML)
+    dataflow: MFS_ODC
+    frequency: monthly
+    licence: IMF terms of use (free reuse with attribution)
+    methodology: Standardised Report Form 2SR (depository corporations survey) reported by the Bank of Zambia.
+    reliability: Official monetary statistics.
+
+  imf_mfs_ir:
+    name: IMF Monetary and Financial Statistics - Interest Rates (MFS_IR)
+    publisher: International Monetary Fund, Statistics Department
+    url: https://api.imf.org/external/sdmx/2.1/data/IMF.STA,MFS_IR/ZMB
+    landing_page: https://data.imf.org/en/datasets/IMF.STA:MFS_IR
+    access: IMF SDMX 2.1 REST API (XML)
+    dataflow: MFS_IR
+    frequency: monthly
+    licence: IMF terms of use (free reuse with attribution)
+    methodology: Interest rates reported to the IMF International Financial Statistics.
+    reliability: Official, but the Zambian series stop in June 2021 and the lending-rate series is implausible (see limitations).
+
+  imf_er:
+    name: IMF Exchange Rates (ER)
+    publisher: International Monetary Fund, Statistics Department
+    url: https://api.imf.org/external/sdmx/2.1/data/IMF.STA,ER/ZMB
+    landing_page: https://data.imf.org/en/datasets/IMF.STA:ER
+    access: IMF SDMX 2.1 REST API (XML)
+    dataflow: ER
+    frequency: monthly
+    licence: IMF terms of use (free reuse with attribution)
+    methodology: Official exchange rates (period average and end of period) reported by the Bank of Zambia.
+    reliability: Official.
+
+  imf_cpi:
+    name: IMF Consumer Price Index (CPI)
+    publisher: International Monetary Fund, Statistics Department (data from the Zambia Statistics Agency)
+    url: https://api.imf.org/external/sdmx/2.1/data/IMF.STA,CPI/ZMB
+    landing_page: https://data.imf.org/en/datasets/IMF.STA:CPI
+    access: IMF SDMX 2.1 REST API (XML)
+    dataflow: CPI
+    frequency: monthly
+    licence: IMF terms of use (free reuse with attribution)
+    methodology: ZamStats national CPI (COICOP 1999), reference period 2009 = 100, republished by the IMF.
+    reliability: Official.
+
+  worldbank_wdi:
+    name: World Bank World Development Indicators and Global Findex (via the World Bank Indicators API)
+    publisher: The World Bank
+    url: https://api.worldbank.org/v2/country/ZMB/indicator/{code}?format=json&per_page=200
+    landing_page: https://data.worldbank.org/country/zambia
+    access: World Bank Indicators API v2 (JSON)
+    frequency: annual (Findex every 3-4 years)
+    licence: CC BY 4.0
+    methodology: Each indicator carries its own WDI source note (IMF IFS, IMF FSI, Global Findex, national accounts).
+    reliability: Official compilations; several banking series are themselves taken from the IMF.
+
+  boz_api:
+    name: Bank of Zambia website data views
+    publisher: Bank of Zambia
+    url: https://www.boz.zm/api/v1/views/{view}
+    landing_page: https://www.boz.zm/
+    access: JSON views used by the Bank of Zambia website (no documented public API; read-only GET)
+    frequency: event (policy rate decisions); daily (exchange rates)
+    licence: Bank of Zambia website content, public information; cited with attribution
+    methodology: Monetary Policy Committee decisions and BoZ reference exchange rates as published on boz.zm.
+    reliability: Official primary source. The views are undocumented and may change without notice.
+
+  zamstats_web:
+    name: Zambia Statistics Agency monthly inflation releases
+    publisher: Zambia Statistics Agency (ZamStats)
+    url: https://www.zamstats.gov.zm/wp-json/wp/v2/posts?search=inflation
+    landing_page: https://www.zamstats.gov.zm/
+    access: WordPress REST API of zamstats.gov.zm (JSON); figures are parsed from the text of release posts
+    frequency: monthly
+    licence: Public official statistics; cited with attribution
+    methodology: >-
+      Headline, food and non-food annual inflation are read from the wording of each monthly release
+      ("... was recorded at X percent"). Releases published only as images cannot be parsed and are
+      reported as missing. Parsed values are cross-checked against inflation computed from the IMF CPI index.
+    reliability: Official primary source; text parsing coverage is incomplete.
+
+  bank_reports:
+    name: Published bank financial statements (FY 2024)
+    publisher: Individual banks and the Lusaka Securities Exchange
+    url: see config/bank_reports.yaml
+    access: PDF download and text extraction with pdfplumber (pure Python; works on Windows and Linux)
+    frequency: annual (31 December 2024, with 2023 comparatives)
+    licence: Public disclosures required by section 92(1) of the Banking and Financial Services Act, 2017 or by LuSE listing rules
+    methodology: Selected line items are extracted with per-document rules and each value is stored with the text line it came from.
+    reliability: Primary; bases differ (regulatory statements vs audited IFRS summaries) and are not fully comparable.

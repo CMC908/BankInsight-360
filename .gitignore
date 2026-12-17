@@ -1,0 +1,25 @@
+# Secrets and local settings
+.env
+*.env.local
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+# Generated data and outputs (re-created by scripts/update_data.py)
+data/raw/
+data/processed/
+data/exports/
+outputs/logs/
+outputs/reports/
+outputs/forecasts/
+outputs/charts/
+# Packaging
+dist/
+*.zip
+.DS_Store
+Thumbs.db

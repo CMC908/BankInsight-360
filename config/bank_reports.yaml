@@ -1,0 +1,142 @@
+# Published bank financial statements used for the Bank Comparison dashboard.
+#
+# Each rule finds ONE line (leading spaces removed) in the PDF text (layout mode) with a regular expression and takes the n-th
+# number that follows the match on that line (column: 0 = first number after the label). Every
+# extracted value is stored with the matched line, so it can be checked against the document.
+# Values are in the document's unit (K'000 = ZMW_TH) and are never rescaled during extraction.
+#
+# basis:
+#   boz_s92_regulatory  - quarterly statements published under section 92(1) of the Banking and
+#                         Financial Services Act, 2017 (Bank of Zambia prescribed format; bank solo)
+#   ifrs_audited_summary - abridged audited IFRS results published on the Lusaka Securities Exchange
+#   ifrs_annual_report   - full annual report (directors' report figures only where tables are images)
+# Statements on different bases are NOT directly comparable (see docs/limitations.md).
+#
+# Banks searched but without a usable public FY2024 statement are listed under `unavailable`.
+
+reports:
+  - id: absa_2024
+    bank: absa
+    bank_name: Absa Bank Zambia Plc
+    basis: boz_s92_regulatory
+    entity: bank
+    url: https://www.absa.co.zm/content/dam/zambia/absa/pdf/reports/2024-q4-financial-statement.pdf
+    landing_page: https://www.absa.co.zm/annual-reports/
+    file: absa_2024q4_statement.pdf
+    published: "2025 (statement as at 31 December 2024)"
+    unit: ZMW_TH
+    periods: {"2024-12-31": 0, "2023-12-31": 1}
+    rules:
+      total_assets: 'TOTAL ASSETS\b'
+      net_loans: 'Loans and advances to customers'
+      customer_deposits: 'Customer Deposits'
+      profit_after_tax: 'Profit for the year'
+      regulatory_capital: 'ELIGIBLE TOTAL CAPITAL \(I\+II\) \(regulatory capital\)'
+      risk_weighted_assets: '^\s*RISK WEIGHTED ASSETS'
+
+  - id: access_2024
+    bank: access
+    bank_name: Access Bank Zambia Limited
+    basis: boz_s92_regulatory
+    entity: bank
+    url: https://zambia.accessbankplc.com/access/media/Media-PDF-Attachment/2024-Q4-Financial-Statement.pdf?ext=.pdf
+    landing_page: https://zambia.accessbankplc.com/
+    file: access_2024q4_statement.pdf
+    published: "2025 (statement as at 31 December 2024)"
+    unit: ZMW_TH
+    # The PDF places the first digit of many figures apart from the rest ("2 2,987,052"). With this option
+    # a 1-2 digit fragment directly followed by a comma-grouped number is rejoined ("22,987,052").
+    repair_split_numbers: true
+    periods: {"2024-12-31": 0}
+    rules:
+      total_assets: '^Total Assets'
+      net_loans: '^loans and allowances for losses\)'
+      customer_deposits: '^Deposits\s{5,}'
+      shareholders_equity: '^Shareholders equity'
+      regulatory_capital: 'ELIGIBLE TOTAL CAPITAL \(I\(o\)\+III\) \(Regulatory Capital\)'
+      profit_after_tax: {pattern: 'NET INCOME AFTER TAXATION', column: 1, note: "year-to-date column"}
+      liquidity_ratio_pct: {pattern: '2\. Total liquid assets as a percentage of total deposit liabilities and bills payable(?=\s+\d)', unit: PCT}
+    periods_override: {profit_after_tax: {"2024-12-31": 1}}
+
+  - id: abz_2024
+    bank: abz
+    bank_name: AB Bank Zambia Limited
+    basis: boz_s92_regulatory
+    entity: bank
+    url: https://www.abbank.co.zm/wp-content/uploads/2025/04/ABZ-Financials-4th-Quarter-2024.pdf
+    landing_page: https://www.abbank.co.zm/
+    file: abz_2024q4_statement.pdf
+    published: "April 2025 (statement as at 31 December 2024)"
+    unit: ZMW_TH
+    periods: {"2024-12-31": 0}
+    rules:
+      total_assets: '^Total Assets'
+      net_loans: '^non-performing loans and allowances for loan losses\)'
+      customer_deposits: '^Deposits\s{5,}'
+      shareholders_equity: "^Shareholders' equity"
+      regulatory_capital: 'Eligible Total Capital \(i\(O\) \+ iii\) \(Regulatory capital\)'
+      risk_weighted_assets: '^\s*Risk-Weighted Assets'
+      profit_after_tax: {pattern: 'Income after Taxation and Extra-ordinary items', column: 1, note: "year-to-date column"}
+      liquidity_ratio_pct: {pattern: '2\. Total liquid assets as a percentage of total deposit liabilities and bills payable(?=\s+\d)', unit: PCT}
+    periods_override: {profit_after_tax: {"2024-12-31": 1}}
+
+  - id: zanaco_2024
+    bank: zanaco
+    bank_name: Zambia National Commercial Bank Plc (Zanaco)
+    basis: ifrs_audited_summary
+    entity: bank
+    url: https://luse.co.zm/wp-content/uploads/2025/03/ZANACO-FY-2024-ABRIDGED-FINANCIALS-SENS-06.03.2025.pdf
+    landing_page: https://zanacoinvestor.com/
+    file: zanaco_fy2024_abridged.pdf
+    published: "6 March 2025"
+    unit: ZMW_TH
+    # Columns: Group 2024, Group 2023, Bank 2024, Bank 2023 -> bank-only figures are columns 2 and 3.
+    periods: {"2024-12-31": 2, "2023-12-31": 3}
+    rules:
+      total_assets: '^Total assets'
+      net_loans: '^Loans and advances to customers'
+      customer_deposits: '^Customer deposits'
+      shareholders_equity: '^Total equity\s'
+      profit_after_tax: 'Profit for the year'
+
+  - id: scbz_2024
+    bank: scbz
+    bank_name: Standard Chartered Bank Zambia Plc
+    basis: ifrs_audited_summary
+    entity: bank
+    url: https://luse.co.zm/wp-content/uploads/2025/03/SCB-ABRIDGED-RESULTS-SENS-Announcement-FY2024-07.03.2025.pdf
+    landing_page: https://www.sc.com/zm/
+    file: scbz_fy2024_abridged.pdf
+    published: "7 March 2025"
+    unit: ZMW_TH
+    periods: {"2024-12-31": 0, "2023-12-31": 1}
+    rules:
+      total_assets: '^Total assets'
+      net_loans: '^Loans and advances to customers'
+      customer_deposits: '^Customer accounts'
+      shareholders_equity: '^Total equity'
+      profit_after_tax: 'Profit for the year'
+
+  - id: stanbic_2024
+    bank: stanbic
+    bank_name: Stanbic Bank Zambia Limited
+    basis: ifrs_annual_report
+    entity: group
+    url: https://www.stanbicbank.co.zm/static_file/Zambia/filedownloads/StanbicBankZambiaAnnualReport2024.pdf
+    landing_page: https://www.stanbicbank.co.zm/
+    file: stanbic_annual_report_2024.pdf
+    published: "2025 (Annual Report 2024)"
+    unit: ZMW_TH
+    number_format: space_thousands
+    note: >-
+      The statement tables in this report are not extractable as text; only the directors' report
+      "Operating results" figures (Stanbic Group) are used.
+    periods: {"2024-12-31": 0, "2023-12-31": 1}
+    rules:
+      profit_after_tax: '^Profit for the year(?=\s+\d)'
+
+unavailable:
+  - bank: fnb
+    bank_name: First National Bank Zambia Limited
+    searched: ["https://www.fnbzambia.co.zm/about-fnb/financial-results.html", "web search for FY2024 / Q4 2024 statements"]
+    reason: No FY2024 financial statement PDF was found on the bank's website or the LuSE site (FNB Zambia is not listed).

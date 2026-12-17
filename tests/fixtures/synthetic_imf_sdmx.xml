@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SYNTHETIC TEST DATA - invented values in IMF SDMX 2.1 structure-specific format. Not real statistics. -->
+<message:StructureSpecificData xmlns:message="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message" xmlns:ss="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/data/structurespecific">
+  <message:DataSet ss:dataScope="DataStructure">
+    <Series COUNTRY="ZMB" INDICATOR="TA_A" SECTOR="S12CFSI" TYPE_OF_TRANSFORMATION="XDC" FREQUENCY="Q" SCALE="6">
+      <Obs TIME_PERIOD="2024-Q1" OBS_VALUE="1000"/>
+      <Obs TIME_PERIOD="2024-Q2" OBS_VALUE="1100"/>
+      <Obs TIME_PERIOD="2024-Q3" OBS_VALUE="NaN"/>
+    </Series>
+    <Series COUNTRY="ZMB" INDICATOR="TA_A" SECTOR="S12CFSI" TYPE_OF_TRANSFORMATION="USD" FREQUENCY="Q">
+      <Obs TIME_PERIOD="2024-Q1" OBS_VALUE="40"/>
+    </Series>
+    <Series COUNTRY="ZMB" INDICATOR="NPF4" SECTOR="S12CFSI" TYPE_OF_TRANSFORMATION="XDC" COUNTERPARTY_SECTOR="S11" FREQUENCY="Q">
+      <Obs TIME_PERIOD="2024-Q1" OBS_VALUE="5"/>
+    </Series>
+    <Series COUNTRY="ZMB" INDICATOR="NPF4" SECTOR="S12CFSI" TYPE_OF_TRANSFORMATION="XDC" COUNTERPARTY_SECTOR="_T" FREQUENCY="Q">
+      <Obs TIME_PERIOD="2024-Q1" OBS_VALUE="50"/>
+    </Series>
+  </message:DataSet>
+</message:StructureSpecificData>

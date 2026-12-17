@@ -1,0 +1,820 @@
+# Indicator catalogue.
+#
+# Each indicator has exactly one unit. Observations are stored in that unit and the database rejects
+# an observation whose unit differs from its indicator's unit (composite foreign key), so units cannot
+# be mixed by accident.
+#
+# unit codes (see config/settings.yaml -> units): ZMW, ZMW_TH, ZMW_MN, ZMW_BN, PCT, PCT_GDP, PCT_POINTS,
+#   INDEX, COUNT, PER_1000_ADULTS, PER_100K_ADULTS, ZMW_PER_USD, ZMW_PER_EUR
+# frequency: A annual, Q quarterly, M monthly, D daily, E event (dated decisions)
+# status: verified (checked against another source or an internal identity) | limited (usable with the
+#   stated limitation; dashboards show a warning) | excluded (downloaded but not used; reason given)
+#
+# selector:
+#   imf     -> dataflow + required series dimensions; every other dimension must be a total (_T/_Z) or absent
+#   wb      -> World Bank indicator code
+#   boz     -> BoZ website view + value field
+#   zamstats-> label parsed from release text
+
+indicators:
+  # ------------------------------------------------------------------ banking sector (IMF FSI, quarterly)
+  fsi_total_assets:
+    name: Total assets of deposit takers
+    category: banking_sector
+    unit: ZMW
+    frequency: Q
+    source: imf_fsi
+    selector: {dataflow: FSIBSIS, SECTOR: S12CFSI, INDICATOR: TA_A_XDC, FREQUENCY: Q}
+    status: verified
+    description: Total assets of all deposit takers (banking sector aggregate), end of quarter.
+  fsi_customer_deposits:
+    name: Customer deposits of deposit takers
+    category: banking_sector
+    unit: ZMW
+    frequency: Q
+    source: imf_fsi
+    selector: {dataflow: FSIBSIS, SECTOR: S12CFSI, INDICATOR: F2MC_L_XDC, FREQUENCY: Q}
+    status: verified
+    description: Customer deposits (liabilities), end of quarter.
+  fsi_gross_loans:
+    name: Gross loans of deposit takers
+    category: banking_sector
+    unit: ZMW
+    frequency: Q
+    source: imf_fsi
+    selector: {dataflow: FSIBSIS, SECTOR: S12CFSI, INDICATOR: GF4_A_XDC, FREQUENCY: Q}
+    status: verified
+    description: Gross loans before specific provisions, end of quarter.
+  fsi_npl:
+    name: Nonperforming loans
+    category: banking_sector
+    unit: ZMW
+    frequency: Q
+    source: imf_fsi
+    selector: {dataflow: FSIBSIS, SECTOR: S12CFSI, INDICATOR: NPF4_XDC, FREQUENCY: Q}
+    status: verified
+    description: Loans classified as nonperforming, end of quarter.
+  fsi_regulatory_capital:
+    name: Total regulatory capital
+    category: banking_sector
+    unit: ZMW
+    frequency: Q
+    source: imf_fsi
+    selector: {dataflow: FSIBSIS, SECTOR: S12CFSI, INDICATOR: TREGK_XDC, FREQUENCY: Q}
+    status: verified
+    description: Total regulatory capital net of supervisory deductions.
+  fsi_tier1_capital:
+    name: Tier 1 capital
+    category: banking_sector
+    unit: ZMW
+    frequency: Q
+    source: imf_fsi
+    selector: {dataflow: FSIBSIS, SECTOR: S12CFSI, INDICATOR: T1KXCSD_XDC, FREQUENCY: Q}
+    status: verified
+    description: Tier 1 capital net of supervisory deductions.
+  fsi_rwa:
+    name: Risk-weighted assets
+    category: banking_sector
+    unit: ZMW
+    frequency: Q
+    source: imf_fsi
+    selector: {dataflow: FSIBSIS, SECTOR: S12CFSI, INDICATOR: RWA_XDC, FREQUENCY: Q}
+    status: verified
+    description: Total risk-weighted assets.
+  fsi_liquid_assets:
+    name: Liquid assets
+    category: banking_sector
+    unit: ZMW
+    frequency: Q
+    source: imf_fsi
+    selector: {dataflow: FSIBSIS, SECTOR: S12CFSI, INDICATOR: LIQA_XDC, FREQUENCY: Q}
+    status: verified
+    description: Liquid assets (core and broad, as defined by the compiler).
+  fsi_short_term_liabilities:
+    name: Short-term liabilities
+    category: banking_sector
+    unit: ZMW
+    frequency: Q
+    source: imf_fsi
+    selector: {dataflow: FSIBSIS, SECTOR: S12CFSI, INDICATOR: STL_XDC, FREQUENCY: Q}
+    status: verified
+    description: Short-term liabilities.
+  fsi_net_income_annualized:
+    name: Annualized net income after taxes
+    category: banking_sector
+    unit: ZMW
+    frequency: Q
+    source: imf_fsi
+    selector: {dataflow: FSIBSIS, SECTOR: S12CFSI, INDICATOR: ANIAT_XDC, FREQUENCY: Q}
+    status: verified
+    description: Net income after taxes, annualized by the compiler (numerator of ROA and ROE).
+  fsi_average_total_assets:
+    name: Average total assets
+    category: banking_sector
+    unit: ZMW
+    frequency: Q
+    source: imf_fsi
+    selector: {dataflow: FSIBSIS, SECTOR: S12CFSI, INDICATOR: ATA_XDC, FREQUENCY: Q}
+    status: verified
+    description: Average total assets over the period (denominator of ROA).
+  fsi_average_capital:
+    name: Average capital and reserves
+    category: banking_sector
+    unit: ZMW
+    frequency: Q
+    source: imf_fsi
+    selector: {dataflow: FSIBSIS, SECTOR: S12CFSI, INDICATOR: ACR_XDC, FREQUENCY: Q}
+    status: verified
+    description: Average capital and reserves over the period (denominator of ROE).
+  fsi_net_interest_income:
+    name: Net interest income (year to date)
+    category: banking_sector
+    unit: ZMW
+    frequency: Q
+    source: imf_fsi
+    selector: {dataflow: FSIBSIS, SECTOR: S12CFSI, INDICATOR: NINTINC_XDC, FREQUENCY: Q}
+    status: verified
+    description: Net interest income, cumulative for the year to date.
+  fsi_gross_income:
+    name: Gross income (year to date)
+    category: banking_sector
+    unit: ZMW
+    frequency: Q
+    source: imf_fsi
+    selector: {dataflow: FSIBSIS, SECTOR: S12CFSI, INDICATOR: GINC_XDC, FREQUENCY: Q}
+    status: verified
+    description: Net interest income plus noninterest income, cumulative for the year to date.
+  fsi_noninterest_expenses:
+    name: Noninterest expenses (year to date)
+    category: banking_sector
+    unit: ZMW
+    frequency: Q
+    source: imf_fsi
+    selector: {dataflow: FSIBSIS, SECTOR: S12CFSI, INDICATOR: NNINTEXP_XDC, FREQUENCY: Q}
+    status: verified
+    description: Noninterest expenses, cumulative for the year to date.
+  fsi_fx_loans:
+    name: Foreign-currency loans
+    category: banking_sector
+    unit: ZMW
+    frequency: Q
+    source: imf_fsi
+    selector: {dataflow: FSIBSIS, SECTOR: S12CFSI, INDICATOR: FCF4_XDC, FREQUENCY: Q}
+    status: verified
+    description: Loans denominated in foreign currency, in kwacha.
+
+  # ------------------------------------------------------------------ credit and deposits (IMF MFS, monthly)
+  odc_private_credit:
+    name: Bank claims on the private sector
+    category: credit_deposits
+    unit: ZMW
+    frequency: M
+    source: imf_mfs_odc
+    selector: {dataflow: MFS_ODC, INDICATOR: ODCORP_A_ACO_PS_ODCS, TYPE_OF_TRANSFORMATION: XDC, FREQUENCY: M}
+    status: verified
+    description: Claims of other depository corporations (banks) on the private sector, end of month.
+  odc_government_claims:
+    name: Bank claims on central government
+    category: credit_deposits
+    unit: ZMW
+    frequency: M
+    source: imf_mfs_odc
+    selector: {dataflow: MFS_ODC, INDICATOR: ODCORP_A_ACO_S1311MIXED_ODCS, TYPE_OF_TRANSFORMATION: XDC, FREQUENCY: M}
+    status: verified
+    description: Claims of other depository corporations on central government, end of month.
+  odc_transferable_deposits:
+    name: Transferable deposits in broad money
+    category: credit_deposits
+    unit: ZMW
+    frequency: M
+    source: imf_mfs_odc
+    selector: {dataflow: MFS_ODC, INDICATOR: ODCORP_L_F22_IBM_ODCS, TYPE_OF_TRANSFORMATION: XDC, FREQUENCY: M}
+    status: verified
+    description: Transferable (demand) deposits included in broad money, end of month.
+  odc_other_deposits:
+    name: Other deposits in broad money
+    category: credit_deposits
+    unit: ZMW
+    frequency: M
+    source: imf_mfs_odc
+    selector: {dataflow: MFS_ODC, INDICATOR: ODCORP_L_F29_IBM_ODCS, TYPE_OF_TRANSFORMATION: XDC, FREQUENCY: M}
+    status: verified
+    description: Savings and time deposits included in broad money, end of month.
+  odc_total_assets:
+    name: Total assets of other depository corporations
+    category: credit_deposits
+    unit: ZMW
+    frequency: M
+    source: imf_mfs_odc
+    selector: {dataflow: MFS_ODC, INDICATOR: ODCORP_A_T_ASEC_ODC2SR, TYPE_OF_TRANSFORMATION: XDC, FREQUENCY: M}
+    status: verified
+    description: Total assets of other depository corporations (SRF 2SR), end of month.
+
+  # ------------------------------------------------------------------ interest rates
+  boz_policy_rate:
+    name: Monetary Policy Rate
+    category: rates
+    unit: PCT
+    frequency: E
+    source: boz_api
+    selector: {view: monetary_policy_rates, date_field: monetary_policy_rate_date, value_field: monetary_policy_rate}
+    status: verified
+    description: Bank of Zambia Monetary Policy Rate, as set at each MPC decision (from November 2020).
+  boz_olf_rate:
+    name: Overnight Lending Facility rate
+    category: rates
+    unit: PCT
+    frequency: E
+    source: boz_api
+    selector: {view: overnight_lending_facility_rates, date_field: overnight_lending_facility_rate_date, value_field: overnight_lending_facility_rate}
+    status: verified
+    description: Rate on the Bank of Zambia Overnight Lending Facility, at each change.
+  imf_deposit_rate:
+    name: Deposit rate (IFS)
+    category: rates
+    unit: PCT
+    frequency: M
+    source: imf_mfs_ir
+    selector: {dataflow: MFS_IR, INDICATOR: MFS135_RT_PT_A_PT, FREQUENCY: M}
+    status: limited
+    limitation: Series ends June 2021; the IFS definition for Zambia is not documented in the API.
+    description: Deposit rate reported to IMF International Financial Statistics.
+  imf_lending_rate:
+    name: Lending rate (IFS)
+    category: rates
+    unit: PCT
+    frequency: M
+    source: imf_mfs_ir
+    selector: {dataflow: MFS_IR, INDICATOR: MFS162_RT_PT_A_PT, FREQUENCY: M}
+    status: excluded
+    limitation: >-
+      Ends June 2021 and is implausible as a commercial bank lending rate: it is at or below the BoZ
+      policy rate in 2021 (8.5% in June 2021 vs a 9.0% policy rate from February 2021). Kept for
+      transparency, not charted.
+    description: Lending rate reported to IMF International Financial Statistics.
+  imf_tbill_yield:
+    name: Treasury bill yield
+    category: rates
+    unit: PCT
+    frequency: M
+    source: imf_mfs_ir
+    selector: {dataflow: MFS_IR, INDICATOR: GSTBILY_RT_PT_A_PT, FREQUENCY: M}
+    status: limited
+    limitation: Series ends June 2021.
+    description: Government Treasury bill yield (IFS).
+
+  # ------------------------------------------------------------------ exchange rates and prices
+  xr_zmw_usd_avg:
+    name: Kwacha per US dollar (period average)
+    category: fx
+    unit: ZMW_PER_USD
+    frequency: M
+    source: imf_er
+    selector: {dataflow: ER, INDICATOR: XDC_USD, TYPE_OF_TRANSFORMATION: PA_RT, FREQUENCY: M}
+    status: verified
+    description: Official exchange rate, monthly average, ZMW per USD (rebased kwacha from 2013).
+  xr_zmw_usd_eop:
+    name: Kwacha per US dollar (end of period)
+    category: fx
+    unit: ZMW_PER_USD
+    frequency: M
+    source: imf_er
+    selector: {dataflow: ER, INDICATOR: XDC_USD, TYPE_OF_TRANSFORMATION: EOP_RT, FREQUENCY: M}
+    status: verified
+    description: Official exchange rate, end of month, ZMW per USD.
+  xr_zmw_eur_avg:
+    name: Kwacha per euro (period average)
+    category: fx
+    unit: ZMW_PER_EUR
+    frequency: M
+    source: imf_er
+    selector: {dataflow: ER, INDICATOR: XDC_EUR, TYPE_OF_TRANSFORMATION: PA_RT, FREQUENCY: M}
+    status: verified
+    description: Official exchange rate, monthly average, ZMW per EUR.
+  boz_zmw_usd_daily:
+    name: BoZ daily reference rate, ZMW per USD (mid)
+    category: fx
+    unit: ZMW_PER_USD
+    frequency: D
+    source: boz_api
+    selector: {view: boz_zmw_usd_daily_exchange_rates, date_field: time, value_field: mid_rate}
+    status: limited
+    limitation: The BoZ view returns only recent fixings (2026); of several fixings per day, the last one is used.
+    description: Bank of Zambia reference mid rate.
+  cpi_index:
+    name: Consumer price index, all items (2009 = 100)
+    category: prices
+    unit: INDEX
+    frequency: M
+    source: imf_cpi
+    selector: {dataflow: CPI, INDEX_TYPE: CPI, COICOP_1999: _T, TYPE_OF_TRANSFORMATION: IX, FREQUENCY: M}
+    status: verified
+    description: National CPI, all items, ZamStats, republished by the IMF.
+  cpi_inflation_yoy:
+    name: Annual inflation (CPI, year on year)
+    category: prices
+    unit: PCT
+    frequency: M
+    source: imf_cpi
+    selector: {dataflow: CPI, INDEX_TYPE: CPI, COICOP_1999: _T, TYPE_OF_TRANSFORMATION: SRP_YOY_PCH_PA_PT, FREQUENCY: M}
+    status: verified
+    description: Year-on-year change in the all-items CPI (spliced long series).
+  cpi_inflation_mom:
+    name: Monthly inflation (CPI, month on month)
+    category: prices
+    unit: PCT
+    frequency: M
+    source: imf_cpi
+    selector: {dataflow: CPI, INDEX_TYPE: CPI, COICOP_1999: _T, TYPE_OF_TRANSFORMATION: SRP_POP_PCH_PA_PT, FREQUENCY: M}
+    status: verified
+    description: Month-on-month change in the all-items CPI.
+  cpi_food_inflation_yoy:
+    name: Food inflation (year on year)
+    category: prices
+    unit: PCT
+    frequency: M
+    source: imf_cpi
+    selector: {dataflow: CPI, INDEX_TYPE: CPI, COICOP_1999: CP01, TYPE_OF_TRANSFORMATION: YOY_PCH_PA_PT, FREQUENCY: M}
+    status: verified
+    description: Year-on-year change in the food and non-alcoholic beverages CPI.
+  zamstats_inflation:
+    name: Annual inflation, ZamStats release
+    category: prices
+    unit: PCT
+    frequency: M
+    source: zamstats_web
+    selector: {kind: headline}
+    status: limited
+    limitation: Parsed from release text; months published only as images are missing.
+    description: Headline annual inflation as stated in the ZamStats monthly release.
+  zamstats_food_inflation:
+    name: Annual food inflation, ZamStats release
+    category: prices
+    unit: PCT
+    frequency: M
+    source: zamstats_web
+    selector: {kind: food}
+    status: limited
+    limitation: Parsed from release text; months published only as images are missing.
+    description: Annual food inflation as stated in the ZamStats monthly release.
+  zamstats_nonfood_inflation:
+    name: Annual non-food inflation, ZamStats release
+    category: prices
+    unit: PCT
+    frequency: M
+    source: zamstats_web
+    selector: {kind: nonfood}
+    status: limited
+    limitation: Parsed from release text; months published only as images are missing.
+    description: Annual non-food inflation as stated in the ZamStats monthly release.
+
+  # ------------------------------------------------------------------ macroeconomy (World Bank, annual)
+  wb_gdp_growth:
+    name: Real GDP growth
+    category: macro
+    unit: PCT
+    frequency: A
+    source: worldbank_wdi
+    selector: {code: NY.GDP.MKTP.KD.ZG}
+    status: verified
+    description: Annual growth of GDP at constant prices.
+  wb_gdp_lcu:
+    name: GDP, current prices
+    category: macro
+    unit: ZMW
+    frequency: A
+    source: worldbank_wdi
+    selector: {code: NY.GDP.MKTP.CN}
+    status: verified
+    description: Gross domestic product at current prices, kwacha.
+  wb_inflation:
+    name: Inflation, consumer prices (annual average)
+    category: macro
+    unit: PCT
+    frequency: A
+    source: worldbank_wdi
+    selector: {code: FP.CPI.TOTL.ZG}
+    status: verified
+    description: Annual-average CPI inflation (differs from December year-on-year inflation).
+  wb_private_credit_gdp:
+    name: Domestic credit to private sector (% of GDP)
+    category: credit_deposits
+    unit: PCT_GDP
+    frequency: A
+    source: worldbank_wdi
+    selector: {code: FS.AST.PRVT.GD.ZS}
+    status: verified
+    description: Financial resources provided to the private sector by financial corporations, % of GDP.
+  wb_broad_money_gdp:
+    name: Broad money (% of GDP)
+    category: macro
+    unit: PCT_GDP
+    frequency: A
+    source: worldbank_wdi
+    selector: {code: FM.LBL.BMNY.GD.ZS}
+    status: verified
+    description: Broad money as a share of GDP.
+  wb_npl_ratio:
+    name: Bank nonperforming loans to gross loans (WDI)
+    category: banking_sector
+    unit: PCT
+    frequency: A
+    source: worldbank_wdi
+    selector: {code: FB.AST.NPER.ZS}
+    status: verified
+    description: Published NPL ratio (from IMF FSI); used to cross-check the ratio computed in this project.
+  wb_capital_to_assets:
+    name: Bank capital to assets ratio (WDI)
+    category: banking_sector
+    unit: PCT
+    frequency: A
+    source: worldbank_wdi
+    selector: {code: FB.BNK.CAPA.ZS}
+    status: verified
+    description: Bank capital and reserves to total assets.
+  wb_interest_spread:
+    name: Interest rate spread (lending minus deposit rate)
+    category: rates
+    unit: PCT_POINTS
+    frequency: A
+    source: worldbank_wdi
+    selector: {code: FR.INR.LNDP}
+    status: excluded
+    limitation: Built from the IFS lending rate flagged as implausible (imf_lending_rate); ends 2020.
+    description: Spread between lending and deposit rates (IFS-based).
+  wb_population:
+    name: Population
+    category: macro
+    unit: COUNT
+    frequency: A
+    source: worldbank_wdi
+    selector: {code: SP.POP.TOTL}
+    status: verified
+    description: Total population, mid-year.
+
+  # ------------------------------------------------------------------ financial inclusion
+  wb_account_ownership:
+    name: Account ownership, age 15+ (Findex)
+    category: inclusion
+    unit: PCT
+    frequency: A
+    source: worldbank_wdi
+    selector: {code: FX.OWN.TOTL.ZS}
+    status: verified
+    description: Share of adults with an account at a financial institution or a mobile-money provider (Global Findex survey years only).
+  wb_account_ownership_female:
+    name: Account ownership, women 15+ (Findex)
+    category: inclusion
+    unit: PCT
+    frequency: A
+    source: worldbank_wdi
+    selector: {code: FX.OWN.TOTL.FE.ZS}
+    status: verified
+    group: {dimension: sex, value: female}
+    description: Global Findex, women age 15+.
+  wb_account_ownership_male:
+    name: Account ownership, men 15+ (Findex)
+    category: inclusion
+    unit: PCT
+    frequency: A
+    source: worldbank_wdi
+    selector: {code: FX.OWN.TOTL.MA.ZS}
+    status: verified
+    group: {dimension: sex, value: male}
+    description: Global Findex, men age 15+.
+  wb_account_ownership_poorest40:
+    name: Account ownership, poorest 40% (Findex)
+    category: inclusion
+    unit: PCT
+    frequency: A
+    source: worldbank_wdi
+    selector: {code: FX.OWN.TOTL.40.ZS}
+    status: verified
+    group: {dimension: income, value: poorest 40%}
+    description: Global Findex, adults in the poorest 40% of households.
+  wb_account_ownership_richest60:
+    name: Account ownership, richest 60% (Findex)
+    category: inclusion
+    unit: PCT
+    frequency: A
+    source: worldbank_wdi
+    selector: {code: FX.OWN.TOTL.60.ZS}
+    status: verified
+    group: {dimension: income, value: richest 60%}
+    description: Global Findex, adults in the richest 60% of households.
+  wb_account_ownership_young:
+    name: Account ownership, young adults 15-24 (Findex)
+    category: inclusion
+    unit: PCT
+    frequency: A
+    source: worldbank_wdi
+    selector: {code: FX.OWN.TOTL.YG.ZS}
+    status: verified
+    group: {dimension: age, value: 15-24}
+    description: Global Findex, adults aged 15-24.
+  wb_account_ownership_older:
+    name: Account ownership, adults 25+ (Findex)
+    category: inclusion
+    unit: PCT
+    frequency: A
+    source: worldbank_wdi
+    selector: {code: FX.OWN.TOTL.OL.ZS}
+    status: verified
+    group: {dimension: age, value: 25+}
+    description: Global Findex, adults aged 25 and older.
+  wb_account_ownership_primary_edu:
+    name: Account ownership, primary education or less (Findex)
+    category: inclusion
+    unit: PCT
+    frequency: A
+    source: worldbank_wdi
+    selector: {code: FX.OWN.TOTL.PL.ZS}
+    status: verified
+    group: {dimension: education, value: primary or less}
+    description: Global Findex, adults with primary education or less.
+  wb_account_ownership_secondary_edu:
+    name: Account ownership, secondary education or more (Findex)
+    category: inclusion
+    unit: PCT
+    frequency: A
+    source: worldbank_wdi
+    selector: {code: FX.OWN.TOTL.SO.ZS}
+    status: verified
+    group: {dimension: education, value: secondary or more}
+    description: Global Findex, adults with secondary education or more.
+  fas_depositors_per_1000:
+    name: Depositors with commercial banks per 1,000 adults
+    category: inclusion
+    unit: PER_1000_ADULTS
+    frequency: A
+    source: imf_fas
+    selector: {dataflow: FAS, INDICATOR: FA29, SECTOR: COMBANK, TYPE_OF_TRANSFORMATION: PTADLT_NUM}
+    status: verified
+    description: Number of depositors with commercial banks per 1,000 adults.
+  fas_borrowers_per_1000:
+    name: Borrowers from commercial banks per 1,000 adults
+    category: inclusion
+    unit: PER_1000_ADULTS
+    frequency: A
+    source: imf_fas
+    selector: {dataflow: FAS, INDICATOR: FA21, SECTOR: COMBANK, TYPE_OF_TRANSFORMATION: PTADLT_NUM}
+    status: verified
+    description: Number of borrowers from commercial banks per 1,000 adults.
+  fas_branches_per_100k:
+    name: Commercial bank branches per 100,000 adults
+    category: inclusion
+    unit: PER_100K_ADULTS
+    frequency: A
+    source: imf_fas
+    selector: {dataflow: FAS, INDICATOR: FA22, SECTOR: COMBANK, TYPE_OF_TRANSFORMATION: PHTADLT_NUM}
+    status: verified
+    description: Branches of commercial banks (excluding headquarters) per 100,000 adults.
+  fas_atms_per_100k:
+    name: ATMs per 100,000 adults
+    category: inclusion
+    unit: PER_100K_ADULTS
+    frequency: A
+    source: imf_fas
+    selector: {dataflow: FAS, INDICATOR: FA18, TYPE_OF_TRANSFORMATION: PHTADLT_NUM}
+    status: verified
+    description: Automated teller machines per 100,000 adults.
+  fas_bank_agents:
+    name: Bank agent outlets
+    category: inclusion
+    unit: COUNT
+    frequency: A
+    source: imf_fas
+    selector: {dataflow: FAS, INDICATOR: FA38, SECTOR: COMBANK, TYPE_OF_TRANSFORMATION: NUM}
+    status: verified
+    description: Non-branch retail agent outlets of commercial banks.
+  fas_commercial_banks:
+    name: Number of commercial banks
+    category: inclusion
+    unit: COUNT
+    frequency: A
+    source: imf_fas
+    selector: {dataflow: FAS, INDICATOR: INST, SECTOR: COMBANK, TYPE_OF_TRANSFORMATION: NUM}
+    status: verified
+    description: Number of commercial banks reporting.
+  fas_bank_deposits:
+    name: Outstanding deposits with commercial banks
+    category: credit_deposits
+    unit: ZMW
+    frequency: A
+    source: imf_fas
+    selector: {dataflow: FAS, INDICATOR: OUTD, SECTOR: COMBANK, TYPE_OF_TRANSFORMATION: XDC}
+    status: verified
+    description: Outstanding deposits with commercial banks at year end.
+  fas_bank_deposits_gdp:
+    name: Outstanding deposits with commercial banks (% of GDP)
+    category: credit_deposits
+    unit: PCT_GDP
+    frequency: A
+    source: imf_fas
+    selector: {dataflow: FAS, INDICATOR: OUTD, SECTOR: COMBANK, TYPE_OF_TRANSFORMATION: POGDP}
+    status: verified
+    description: Outstanding deposits with commercial banks at year end, % of GDP.
+  fas_bank_loans_gdp:
+    name: Outstanding loans from commercial banks (% of GDP)
+    category: credit_deposits
+    unit: PCT_GDP
+    frequency: A
+    source: imf_fas
+    selector: {dataflow: FAS, INDICATOR: OUTL, SECTOR: COMBANK, TYPE_OF_TRANSFORMATION: POGDP}
+    status: verified
+    description: Outstanding loans from commercial banks at year end, % of GDP.
+  fas_bank_loans:
+    name: Outstanding loans from commercial banks
+    category: credit_deposits
+    unit: ZMW
+    frequency: A
+    source: imf_fas
+    selector: {dataflow: FAS, INDICATOR: OUTL, SECTOR: COMBANK, TYPE_OF_TRANSFORMATION: XDC}
+    status: verified
+    description: Outstanding loans from commercial banks at year end.
+
+  # ------------------------------------------------------------------ digital financial services (IMF FAS)
+  fas_mm_accounts_registered:
+    name: Registered mobile money accounts
+    category: digital
+    unit: COUNT
+    frequency: A
+    source: imf_fas
+    selector: {dataflow: FAS, INDICATOR: FA67, TYPE_OF_TRANSFORMATION: NUM}
+    status: verified
+    description: Registered mobile money accounts at year end.
+  fas_mm_accounts_active:
+    name: Active mobile money accounts
+    category: digital
+    unit: COUNT
+    frequency: A
+    source: imf_fas
+    selector: {dataflow: FAS, INDICATOR: FA63, TYPE_OF_TRANSFORMATION: NUM}
+    status: verified
+    description: Mobile money accounts used at least once in the previous 90 days.
+  fas_mm_accounts_active_per_1000:
+    name: Active mobile money accounts per 1,000 adults
+    category: digital
+    unit: PER_1000_ADULTS
+    frequency: A
+    source: imf_fas
+    selector: {dataflow: FAS, INDICATOR: FA63, TYPE_OF_TRANSFORMATION: PTADLT_NUM}
+    status: verified
+    description: Active mobile money accounts per 1,000 adults (can exceed 1,000 because people hold several accounts).
+  fas_mm_transactions:
+    name: Mobile money transactions (number)
+    category: digital
+    unit: COUNT
+    frequency: A
+    source: imf_fas
+    selector: {dataflow: FAS, INDICATOR: FA66, TYPE_OF_TRANSFORMATION: NUM}
+    status: verified
+    description: Number of mobile money transactions during the year.
+  fas_mm_transaction_value:
+    name: Mobile money transactions (value)
+    category: digital
+    unit: ZMW
+    frequency: A
+    source: imf_fas
+    selector: {dataflow: FAS, INDICATOR: FA65, TYPE_OF_TRANSFORMATION: XDC}
+    status: verified
+    description: Value of mobile money transactions during the year, kwacha.
+  fas_mm_transaction_value_gdp:
+    name: Mobile money transactions (value, % of GDP)
+    category: digital
+    unit: PCT_GDP
+    frequency: A
+    source: imf_fas
+    selector: {dataflow: FAS, INDICATOR: FA65, TYPE_OF_TRANSFORMATION: POGDP}
+    status: verified
+    description: Value of mobile money transactions during the year, % of GDP.
+  fas_mm_balances:
+    name: Balances on active mobile money accounts
+    category: digital
+    unit: ZMW
+    frequency: A
+    source: imf_fas
+    selector: {dataflow: FAS, INDICATOR: FA64, TYPE_OF_TRANSFORMATION: XDC}
+    status: verified
+    description: Outstanding balances on active mobile money accounts at year end.
+  fas_mm_agents_active:
+    name: Active mobile money agent outlets
+    category: digital
+    unit: COUNT
+    frequency: A
+    source: imf_fas
+    selector: {dataflow: FAS, INDICATOR: FA5, TYPE_OF_TRANSFORMATION: NUM}
+    status: verified
+    description: Mobile money agent outlets active in the previous 30 days.
+  fas_digital_banking_transactions:
+    name: Mobile and internet banking transactions (number)
+    category: digital
+    unit: COUNT
+    frequency: A
+    source: imf_fas
+    selector: {dataflow: FAS, INDICATOR: FA35, SECTOR: COMBANK, TYPE_OF_TRANSFORMATION: NUM}
+    status: verified
+    description: Mobile and internet banking transactions with commercial banks during the year.
+  fas_digital_banking_value:
+    name: Mobile and internet banking transactions (value)
+    category: digital
+    unit: ZMW
+    frequency: A
+    source: imf_fas
+    selector: {dataflow: FAS, INDICATOR: FA35, SECTOR: COMBANK, TYPE_OF_TRANSFORMATION: XDC}
+    status: verified
+    description: Value of mobile and internet banking transactions with commercial banks during the year.
+
+# Indicators computed in this project from the series above. Formulas are documented in docs/methodology.md
+# and implemented in src/bankinsight/analytics/financial_ratios.py.
+derived:
+  npl_ratio:
+    name: Nonperforming loans to gross loans
+    category: banking_sector
+    unit: PCT
+    frequency: Q
+    formula: 100 * fsi_npl / fsi_gross_loans
+  capital_adequacy_ratio:
+    name: Regulatory capital to risk-weighted assets
+    category: banking_sector
+    unit: PCT
+    frequency: Q
+    formula: 100 * fsi_regulatory_capital / fsi_rwa
+  tier1_ratio:
+    name: Tier 1 capital to risk-weighted assets
+    category: banking_sector
+    unit: PCT
+    frequency: Q
+    formula: 100 * fsi_tier1_capital / fsi_rwa
+  return_on_assets:
+    name: Return on assets
+    category: banking_sector
+    unit: PCT
+    frequency: Q
+    formula: 100 * fsi_net_income_annualized / fsi_average_total_assets
+  return_on_equity:
+    name: Return on equity
+    category: banking_sector
+    unit: PCT
+    frequency: Q
+    formula: 100 * fsi_net_income_annualized / fsi_average_capital
+  liquid_assets_to_total_assets:
+    name: Liquid assets to total assets
+    category: banking_sector
+    unit: PCT
+    frequency: Q
+    formula: 100 * fsi_liquid_assets / fsi_total_assets
+  liquid_assets_to_st_liabilities:
+    name: Liquid assets to short-term liabilities
+    category: banking_sector
+    unit: PCT
+    frequency: Q
+    formula: 100 * fsi_liquid_assets / fsi_short_term_liabilities
+  loans_to_deposits:
+    name: Gross loans to customer deposits
+    category: banking_sector
+    unit: PCT
+    frequency: Q
+    formula: 100 * fsi_gross_loans / fsi_customer_deposits
+  fx_loans_share:
+    name: Foreign-currency loans to gross loans
+    category: banking_sector
+    unit: PCT
+    frequency: Q
+    formula: 100 * fsi_fx_loans / fsi_gross_loans
+  cost_to_income:
+    name: Noninterest expenses to gross income
+    category: banking_sector
+    unit: PCT
+    frequency: Q
+    formula: 100 * fsi_noninterest_expenses / fsi_gross_income
+  nii_share:
+    name: Net interest income to gross income
+    category: banking_sector
+    unit: PCT
+    frequency: Q
+    formula: 100 * fsi_net_interest_income / fsi_gross_income
+  odc_deposits:
+    name: Bank deposits in broad money (transferable + other)
+    category: credit_deposits
+    unit: ZMW
+    frequency: M
+    formula: odc_transferable_deposits + odc_other_deposits
+  private_credit_to_deposits:
+    name: Private-sector credit to deposits in broad money
+    category: credit_deposits
+    unit: PCT
+    frequency: M
+    formula: 100 * odc_private_credit / odc_deposits
+  policy_rate_month_end:
+    name: Monetary Policy Rate at month end
+    category: rates
+    unit: PCT
+    frequency: M
+    formula: last MPC decision on or before each month end (step function, not interpolation)
+  real_policy_rate:
+    name: Real policy rate (policy rate minus annual inflation)
+    category: rates
+    unit: PCT_POINTS
+    frequency: M
+    formula: policy_rate_month_end - cpi_inflation_yoy

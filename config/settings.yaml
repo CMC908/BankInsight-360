@@ -1,0 +1,73 @@
+# BankInsight 360 settings. Paths are relative to the project root. No credentials here:
+# the database connection comes from environment variables (see .env.example).
+
+project:
+  name: BankInsight 360
+  country: Zambia
+  country_iso3: ZMB
+  currency: ZMW
+
+paths:
+  raw: data/raw
+  processed: data/processed
+  external: data/external
+  exports: data/exports
+  charts: outputs/charts
+  reports: outputs/reports
+  forecasts: outputs/forecasts
+  logs: outputs/logs
+  benchmarks: outputs/benchmarks
+
+http:
+  timeout_s: 120
+  max_retries: 4
+  backoff_s: 3
+  user_agent: "BankInsight360/1.0 (open-data research tool)"
+
+database:
+  # Overridden by environment variables BANKINSIGHT_DB_URL or PGHOST/PGPORT/PGUSER/PGPASSWORD/PGDATABASE.
+  default_database: bankinsight
+  schema: bankinsight
+
+units:
+  ZMW: {label: "Kwacha", kind: currency, currency: ZMW, scale: 1}
+  ZMW_TH: {label: "Kwacha thousands (K'000)", kind: currency, currency: ZMW, scale: 1000}
+  ZMW_MN: {label: "Kwacha millions", kind: currency, currency: ZMW, scale: 1000000}
+  ZMW_BN: {label: "Kwacha billions", kind: currency, currency: ZMW, scale: 1000000000}
+  PCT: {label: "Percent", kind: percent, scale: 1}
+  PCT_GDP: {label: "Percent of GDP", kind: percent, scale: 1}
+  PCT_POINTS: {label: "Percentage points", kind: percent, scale: 1}
+  INDEX: {label: "Index (2009 = 100)", kind: index, scale: 1}
+  COUNT: {label: "Number", kind: count, scale: 1}
+  PER_1000_ADULTS: {label: "Per 1,000 adults", kind: rate, scale: 1}
+  PER_100K_ADULTS: {label: "Per 100,000 adults", kind: rate, scale: 1}
+  ZMW_PER_USD: {label: "Kwacha per US dollar", kind: fx, scale: 1}
+  ZMW_PER_EUR: {label: "Kwacha per euro", kind: fx, scale: 1}
+
+validation:
+  # Plausibility ranges by unit (outside = flagged and excluded from analysis, never silently changed).
+  ranges:
+    PCT: [-100, 1000]
+    PCT_GDP: [0, 1000]
+    PCT_POINTS: [-100, 100]
+    INDEX: [0, 100000]
+    ZMW_PER_USD: [0.0001, 1000]
+    ZMW_PER_EUR: [0.0001, 1000]
+  # Cross-source checks (tolerance in the indicator's unit).
+  cross_checks:
+    - {name: "Computed NPL ratio (Q4) vs World Bank NPL ratio", left: npl_ratio, right: wb_npl_ratio, align: annual_q4, tolerance: 0.15}
+    - {name: "IMF CPI year-on-year vs ZamStats release", left: cpi_inflation_yoy, right: zamstats_inflation, align: monthly, tolerance: 0.15}
+    - {name: "FAS commercial-bank deposits vs FAS deposits % GDP x WB GDP", left: fas_bank_deposits, right: fas_bank_deposits_gdp, align: annual, tolerance_pct: 1.0}
+
+forecasting:
+  min_observations: {M: 48, Q: 24, A: 15}
+  horizon: {M: 12, Q: 4, A: 3}
+  backtest_folds: 6
+  interval_level: 0.80
+  candidates:
+    - {id: macro_inflation, indicator: cpi_inflation_yoy, start: "2013-01-01"}
+    - {id: fx_zmw_usd, indicator: xr_zmw_usd_avg, start: "2013-01-01"}
+    - {id: private_credit, indicator: odc_private_credit, start: "2013-01-01", transform: log}
+    - {id: bank_deposits, indicator: odc_deposits, start: "2013-01-01", transform: log}
+    - {id: npl_ratio, indicator: npl_ratio, start: "2010-01-01"}
+    - {id: banking_assets, indicator: fsi_total_assets, start: "2010-01-01", transform: log}

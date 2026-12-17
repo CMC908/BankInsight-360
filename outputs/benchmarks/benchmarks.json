@@ -1,0 +1,76 @@
+{
+  "generated_utc": "2026-12-17T13:52:33Z",
+  "machine": {
+    "python": "3.12.16",
+    "system": "macOS-26.6-arm64-arm-64bit",
+    "processor": "arm"
+  },
+  "dataset": {
+    "observations": 10314,
+    "indicators": 90
+  },
+  "results": {
+    "read_parquet": {
+      "median_s": 0.0008,
+      "min_s": 0.0007,
+      "runs": 5
+    },
+    "validate_all": {
+      "median_s": 0.0442,
+      "min_s": 0.0439,
+      "runs": 5
+    },
+    "derived_indicators": {
+      "median_s": 0.0362,
+      "min_s": 0.036,
+      "runs": 5
+    },
+    "forecast_backtest_cpi_monthly": {
+      "median_s": 1.1914,
+      "min_s": 0.9257,
+      "runs": 2
+    },
+    "forecast_backtest_npl_quarterly": {
+      "median_s": 0.1115,
+      "min_s": 0.1113,
+      "runs": 3
+    },
+    "report_quarterly_pdf_xlsx_csv": {
+      "median_s": 0.0183,
+      "min_s": 0.017,
+      "runs": 3
+    },
+    "db_full_load_copy_with_migrations": {
+      "median_s": 0.2784,
+      "min_s": 0.2507,
+      "runs": 3
+    },
+    "db_upsert_copy": {
+      "median_s": 0.1769,
+      "min_s": 0.1737,
+      "runs": 3,
+      "rows": 10314
+    },
+    "db_upsert_rowwise_executemany": {
+      "median_s": 0.5255,
+      "min_s": 0.5255,
+      "runs": 1,
+      "rows": 10314
+    },
+    "db_query_latest_values_view": {
+      "median_s": 0.0071,
+      "min_s": 0.0066,
+      "runs": 10
+    },
+    "db_query_one_indicator_history": {
+      "median_s": 0.0007,
+      "min_s": 0.0006,
+      "runs": 10
+    },
+    "db_query_credit_yoy_self_join": {
+      "median_s": 0.001,
+      "min_s": 0.001,
+      "runs": 10
+    }
+  }
+}
